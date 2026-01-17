@@ -1,0 +1,112 @@
+body {
+  margin: 0;
+  background: #f5f5f5;
+  font-family: Arial, sans-serif;
+}
+
+#gameContainer {
+  text-align: center;
+  padding-top: 40px;
+}
+
+/* 메시지 표시 영역 */
+#message {
+  height: 40px;
+  margin-bottom: 10px;
+  font-size: 24px;
+  font-weight: bold;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.3s;
+  position: relative;
+  z-index: 10;
+}
+
+/* 메시지가 보일 때의 상태 */
+#message.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.message-success {
+  color: #ffcc00;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+.message-fail {
+  color: #ff4d4d;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+/* 검 프레임 */
+#swordFrame {
+  width: 420px;
+  height: 480px;
+  margin: 20px auto;
+  padding: 15px;
+  background: linear-gradient(135deg, #ddd, #fff);
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 검 이미지 */
+#swordImage {
+  max-width: 400px;
+  max-height: 450px;
+  display: block;
+  border-radius: 10px;
+}
+
+/* 텍스트 및 버튼 */
+#enhanceLevel {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+#successRate {
+  font-size: 18px;
+  color: #555;
+}
+
+#enhanceButton {
+  margin-top: 20px;
+  padding: 12px 30px;
+  font-size: 18px;
+  background: linear-gradient(135deg, #ffcc00, #ff9900);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.1s;
+}
+
+#enhanceButton:active {
+  transform: scale(0.95);
+}
+
+/* ===== 애니메이션 이펙트 ===== */
+
+.success { animation: successFlash 0.5s ease; }
+@keyframes successFlash {
+  0% { transform: scale(1); box-shadow: 0 0 10px gold; }
+  50% { transform: scale(1.05); box-shadow: 0 0 40px gold; }
+  100% { transform: scale(1); box-shadow: 0 0 10px gold; }
+}
+
+.fail { animation: failShake 0.4s ease; }
+@keyframes failShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+  75% { transform: translateX(-10px); }
+}
+
+.ultimate { animation: ultimateEnhance 1.2s ease-out; }
+@keyframes ultimateEnhance {
+  0% { transform: scale(1); box-shadow: 0 0 20px gold; }
+  50% { transform: scale(1.2); box-shadow: 0 0 50px red, 0 0 100px gold; }
+  100% { transform: scale(1); box-shadow: 0 0 60px gold; }
+}
